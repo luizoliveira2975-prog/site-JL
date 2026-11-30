@@ -1,5 +1,5 @@
 // Altere para o número oficial da loja com DDI + DDD (ex.: 5584999999999)
-const WHATSAPP_NUMBER = "5584999999999";
+const WHATSAPP_NUMBER = "5584994453607";
 
 const PRODUCTS = [
     {
