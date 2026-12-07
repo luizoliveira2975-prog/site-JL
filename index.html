@@ -1,189 +1,147 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>LJ Construção e Ferramentas — Hidráulica • Elétrica • Ferramentas</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700&display=swap"
-        rel="stylesheet" />
-    <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LJ Construção e Ferramentas</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
 </head>
-
 <body>
 
-    <header>
-        <div class="topbar">
-            <div class="container topbar-inner">
-                <span>Atendimento rápido para obra e reforma</span>
-                <span><strong>PIX com 5% OFF</strong> • Entrega programada e envio pelo WhatsApp</span>
-            </div>
-        </div>
-
-        <div class="container header-main">
-            <a href="#" class="brand">
-                <svg width="54" height="54" viewBox="0 0 64 64" aria-hidden="true">
-                    <path fill="#F37021"
-                        d="M28 4h8l1.6 6.2a22.4 22.4 0 0 1 5.6 2.3l5.5-3.4 5.7 5.7-3.4 5.5a22.4 22.4 0 0 1 2.3 5.6L58 28v8l-6.2 1.6a22.4 22.4 0 0 1-2.3 5.6l3.4 5.5-5.7 5.7-5.5-3.4a22.4 22.4 0 0 1-5.6 2.3L36 60h-8l-1.6-6.2a22.4 22.4 0 0 1-5.6-2.3l-5.5 3.4-5.7-5.7 3.4-5.5a22.4 22.4 0 0 1-2.3-5.6L6 36v-8l6.2-1.6a22.4 22.4 0 0 1 2.3-5.6l-3.4-5.5 5.7-5.7 5.5 3.4a22.4 22.4 0 0 1 5.6-2.3L28 4z" />
-                    <circle cx="32" cy="32" r="18.5" fill="#1B365D" stroke="#FFFFFF" stroke-width="2" />
-                    <text x="32" y="38" text-anchor="middle" fill="#FFFFFF" font-family="Barlow Condensed, sans-serif"
-                        font-weight="800" font-size="22" letter-spacing="0.5">LJ</text>
-                </svg>
-
-                <div>
-                    <div class="brand-title">LJ <span>Construção</span> e Ferramentas</div>
-                    <div class="brand-sub">Hidráulica • Elétrica • Ferramentas</div>
-                </div>
-            </a>
-
-            <div class="header-actions">
-                <button class="cart-btn" id="openCartBtn" type="button">
-                    <span>Carrinho</span>
-                    <span class="cart-badge" id="cartCount">0</span>
-                </button>
-            </div>
-        </div>
-    </header>
-
-    <section class="hero">
-        <div class="container hero-grid">
-            <div>
-                <span class="hero-tag">Materiais de Construção &amp; Ferramentas</span>
-                <h1>Tudo para sua obra com <span>qualidade e agilidade</span></h1>
-                <p>
-                    Monte seu pedido com hidráulica, elétrica e ferramentas. Finalize pagando online
-                    ou envie o orçamento direto para o nosso WhatsApp em poucos cliques.
-                </p>
-                <div class="hero-buttons">
-                    <a href="#catalogo" class="btn-primary">Ver Produtos</a>
-                    <button type="button" class="btn-outline" id="heroCartBtn">Abrir Carrinho</button>
-                </div>
-            </div>
-
-            <div class="hero-card">
-                <div class="hero-benefit">
-                    <div class="benefit-dot">1</div>
-                    <div>
-                        <strong>Pedido Rápido pelo Site ou WhatsApp</strong>
-                        <span>Adicione os itens e envie a lista pronta ou conclua o pagamento online.</span>
-                    </div>
-                </div>
-                <div class="hero-benefit">
-                    <div class="benefit-dot">2</div>
-                    <div>
-                        <strong>5% de Desconto no PIX</strong>
-                        <span>Pagamento instantâneo com código copia e cola no checkout.</span>
-                    </div>
-                </div>
-                <div class="hero-benefit">
-                    <div class="benefit-dot">3</div>
-                    <div>
-                        <strong>Especialistas em Hidráulica, Elétrica e Ferramentas</strong>
-                        <span>Itens selecionados para o dia a dia de pedreiros, instaladores e clientes finais.</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <main id="catalogo" class="container catalog-section">
-        <div class="section-head">
-            <div>
-                <h2>Catálogo de Produtos</h2>
-                <p>Escolha os materiais para sua obra e adicione ao carrinho.</p>
-            </div>
-        </div>
-
-        <div class="toolbar">
-            <div class="categories" id="categoryButtons">
-                <button class="cat-btn active" data-category="Todos" type="button">Todos</button>
-                <button class="cat-btn" data-category="Básicos" type="button">Básicos</button>
-                <button class="cat-btn" data-category="Hidráulica" type="button">Hidráulica</button>
-                <button class="cat-btn" data-category="Elétrica" type="button">Elétrica</button>
-                <button class="cat-btn" data-category="Ferramentas" type="button">Ferramentas</button>
-            </div>
-
-            <input type="search" id="searchInput" class="search-input"
-                placeholder="Buscar cimento, trena, tubo, cabo..." aria-label="Buscar produto" />
-        </div>
-
-        <div class="products-grid" id="productsGrid"></div>
-    </main>
-
-    <div class="drawer-backdrop" id="cartBackdrop">
-        <aside class="cart-drawer" aria-label="Seu Carrinho">
-            <div class="drawer-header">
-                <h3>Seu Carrinho</h3>
-                <button class="close-btn" id="closeCartBtn" type="button" aria-label="Fechar carrinho">&times;</button>
-            </div>
-
-            <div class="drawer-items" id="cartItems"></div>
-
-            <div class="drawer-footer">
-                <div class="total-row">
-                    <span>Total Estimado:</span>
-                    <span id="cartTotal">R$ 0,00</span>
-                </div>
-                <button class="btn-primary" id="checkoutBtn" type="button">Finalizar e Pagar Online</button>
-                <button class="whatsapp-btn" id="whatsappBtn" type="button">Enviar Pedido no WhatsApp</button>
-                <button class="clear-btn" id="clearCartBtn" type="button">Limpar carrinho</button>
-            </div>
-        </aside>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <span>Atendimento rápido para obra e reforma</span>
+      <span class="topbar-destaque">PIX com 5% OFF • Entrega programada e envio pelo WhatsApp</span>
     </div>
+  </div>
 
-    <div class="modal-backdrop" id="checkoutModal">
-        <div class="modal-card">
-            <div class="modal-head">
-                <h3>Finalizar Pedido — LJ Construção</h3>
-                <button class="close-btn" id="closeModalBtn" type="button" aria-label="Fechar janela">&times;</button>
-            </div>
-
-            <div class="modal-body" id="modalContent">
-                <div class="two-cols">
-                    <div class="field-group">
-                        <label for="customerName">Seu Nome</label>
-                        <input type="text" id="customerName" placeholder="Ex.: Carlos Eduardo" />
-                    </div>
-                    <div class="field-group">
-                        <label for="customerPhone">WhatsApp</label>
-                        <input type="tel" id="customerPhone" placeholder="(84) 99999-9999" />
-                    </div>
-                </div>
-
-                <div class="field-group">
-                    <label>Forma de Pagamento</label>
-                    <div class="pay-tabs">
-                        <button type="button" class="pay-tab active" data-method="pix">PIX (5% OFF)</button>
-                        <button type="button" class="pay-tab" data-method="cartao">Cartão</button>
-                        <button type="button" class="pay-tab" data-method="boleto">Boleto</button>
-                    </div>
-                </div>
-
-                <div id="paymentDetails" class="pay-box"></div>
-
-                <div class="total-row">
-                    <span>Valor a pagar:</span>
-                    <span id="modalFinalTotal">R$ 0,00</span>
-                </div>
-
-                <button type="button" class="btn-primary" id="confirmPaymentBtn">Confirmar Pedido</button>
-            </div>
+  <header class="header">
+    <div class="header-inner">
+      <div class="marca-box">
+        <div class="emblema-lj" aria-hidden="true">
+          <span class="emblema-letra">LJ</span>
         </div>
+        <div class="marca-texto">
+          <h1>LJ CONSTRUÇÃO <span>E FERRAMENTAS</span></h1>
+          <p class="subtitulo">Hidráulica • Elétrica • Ferramentas</p>
+        </div>
+      </div>
+
+      <button type="button" class="btn-carrinho-topo" onclick="irParaCarrinho()">
+        Carrinho <span class="contador-badge" id="contador-carrinho">0</span>
+      </button>
     </div>
+  </header>
 
-    <footer>
-        <div class="container footer-inner">
-            <div>
-                <strong>LJ Construção e Ferramentas</strong> — Hidráulica • Elétrica • Ferramentas
-            </div>
-            <div>Atendimento direto via site e WhatsApp</div>
+  <section class="hero-banda">
+    <div class="hero-inner">
+      <div class="hero-esq">
+        <span class="pilula-hero">Materiais de Construção &amp; Ferramentas</span>
+        <h2>TUDO PARA SUA OBRA COM <span>QUALIDADE E AGILIDADE</span></h2>
+        <p>
+          Monte seu pedido com hidráulica, elétrica e ferramentas. Finalize
+          enviando o orçamento direto para o nosso WhatsApp em poucos cliques.
+        </p>
+
+        <div class="hero-botoes">
+          <button type="button" class="btn-primario" onclick="irParaProdutos()">Ver Produtos</button>
+          <button type="button" class="btn-secundario" onclick="irParaCarrinho()">Abrir Carrinho</button>
         </div>
-    </footer>
+      </div>
 
-    <script src="app.js"></script>
+      <aside class="hero-dir" aria-label="Vantagens da loja">
+        <div class="card-beneficio">
+          <span class="num-beneficio">1</span>
+          <div>
+            <h3>Pedido Rápido pelo Site ou WhatsApp</h3>
+            <p>Adicione os itens e envie a lista pronta ou conclua o atendimento pelo WhatsApp.</p>
+          </div>
+        </div>
+
+        <div class="card-beneficio">
+          <span class="num-beneficio">2</span>
+          <div>
+            <h3>5% de Desconto no PIX</h3>
+            <p>Condição especial combinada direto no atendimento para sua obra ou reforma.</p>
+          </div>
+        </div>
+
+        <div class="card-beneficio">
+          <span class="num-beneficio">3</span>
+          <div>
+            <h3>Especialistas em Hidráulica, Elétrica e Ferramentas</h3>
+            <p>Itens selecionados para o dia a dia de pedreiros, instaladores e clientes finais.</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <main class="catalogo-banda">
+    <div class="catalogo-inner">
+      <div id="secao-produtos" class="catalogo-cabecalho">
+        <h2>CATÁLOGO DE PRODUTOS</h2>
+        <p>Escolha os materiais para sua obra e adicione ao carrinho.</p>
+      </div>
+
+      <div class="barra-filtros">
+        <div class="filtros-categorias" id="filtros-categorias" role="tablist" aria-label="Categorias">
+          <button type="button" class="chip-cat ativo" data-cat="Todos" onclick="selecionarCategoria('Todos')">Todos</button>
+          <button type="button" class="chip-cat" data-cat="Básicos" onclick="selecionarCategoria('Básicos')">Básicos</button>
+          <button type="button" class="chip-cat" data-cat="Hidráulica" onclick="selecionarCategoria('Hidráulica')">Hidráulica</button>
+          <button type="button" class="chip-cat" data-cat="Elétrica" onclick="selecionarCategoria('Elétrica')">Elétrica</button>
+          <button type="button" class="chip-cat" data-cat="Ferramentas" onclick="selecionarCategoria('Ferramentas')">Ferramentas</button>
+        </div>
+
+        <div class="campo-busca-wrap">
+          <input
+            type="search"
+            id="campo-busca"
+            class="campo-busca"
+            placeholder="Buscar cimento, trena, tubo, ca..."
+            oninput="filtrarProdutos()"
+          >
+        </div>
+      </div>
+
+      <div id="lista-produtos" class="grade-produtos">
+        <p class="mensagem-status">Carregando produtos da planilha...</p>
+      </div>
+
+      <section id="secao-carrinho" class="carrinho" aria-label="Resumo do pedido">
+        <h2>Seu Carrinho</h2>
+        <ul id="lista-carrinho">
+          <li>Nenhum item adicionado.</li>
+        </ul>
+
+        <div class="total-box">
+          <span>Total Estimado</span>
+          <strong>R$ <span id="valor-total">0,00</span></strong>
+        </div>
+
+        <button type="button" class="btn-whats" onclick="enviarWhatsApp()">
+          Enviar Pedido no WhatsApp
+        </button>
+
+        <button type="button" class="btn-limpar" onclick="limparCarrinho()">
+          Limpar carrinho
+        </button>
+      </section>
+    </div>
+  </main>
+
+  <!-- Barra fixa inferior exclusiva para smartphone -->
+  <div class="barra-mobile-fixa" id="barra-mobile">
+    <div class="mobile-resumo">
+      <span>Itens: <strong id="mobile-qtd">0</strong></span>
+      <strong>R$ <span id="mobile-total">0,00</span></strong>
+    </div>
+    <button type="button" class="btn-mobile-whats" onclick="enviarWhatsApp()">
+      Pedir no WhatsApp
+    </button>
+  </div>
+
+  <script src="app.js"></script>
 </body>
-
 </html>
